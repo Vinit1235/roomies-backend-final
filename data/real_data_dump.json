@@ -1,0 +1,662 @@
+[
+  {
+    "college": "Sardar Patel College of Engineering",
+    "location": {
+      "lat": 19.1234149,
+      "lon": 72.8360643
+    },
+    "nearby_hostels": [
+      {
+        "name": "SPCE boys hostel",
+        "lat": 19.1260118,
+        "lon": 72.8351779,
+        "type": "hostel"
+      },
+      {
+        "name": "SP Jain Hostel",
+        "lat": 19.1247831,
+        "lon": 72.8338916,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Fr. Conceicao Rodrigues College of Engineering",
+    "location": {
+      "lat": 19.0444011,
+      "lon": 72.8206506
+    },
+    "nearby_hostels": [
+      {
+        "name": "Unknown Hostel",
+        "lat": 19.0532539,
+        "lon": 72.8284156,
+        "type": "hostel"
+      },
+      {
+        "name": "Manuel Gonsalves Ladies Hostel",
+        "lat": 19.0565554,
+        "lon": 72.8294609,
+        "type": "hostel"
+      },
+      {
+        "name": "Horn Ok Please Hostel Mumbai",
+        "lat": 19.0544134,
+        "lon": 72.8351609,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Rajiv Gandhi Institute of Technology",
+    "location": {
+      "lat": 19.1213937,
+      "lon": 72.823901
+    },
+    "nearby_hostels": [
+      {
+        "name": "SPCE boys hostel",
+        "lat": 19.1260118,
+        "lon": 72.8351779,
+        "type": "hostel"
+      },
+      {
+        "name": "SP Jain Hostel",
+        "lat": 19.1247831,
+        "lon": 72.8338916,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Atharva College of Engineering",
+    "location": {
+      "lat": 19.1977249,
+      "lon": 72.8270575
+    },
+    "nearby_hostels": [
+      {
+        "name": "Nest Inn PG",
+        "lat": 19.186,
+        "lon": 72.842,
+        "type": "pg"
+      },
+      {
+        "name": "Hotel Nice Stay",
+        "lat": 19.225,
+        "lon": 72.860,
+        "type": "hostel"
+      },
+      {
+        "name": "Knockwood Homestay",
+        "lat": 19.190,
+        "lon": 72.830,
+        "type": "pg"
+      },
+      {
+        "name": "Stanza Living Malad",
+        "lat": 19.195,
+        "lon": 72.835,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Vidyalankar Institute of Technology",
+    "location": {
+      "lat": 19.0216175,
+      "lon": 72.8709125
+    },
+    "nearby_hostels": [
+      {
+        "name": "Soham PG (Wadala)",
+        "lat": 19.020,
+        "lon": 72.875,
+        "type": "pg"
+      },
+      {
+        "name": "Zolo Logan",
+        "lat": 19.025,
+        "lon": 72.872,
+        "type": "pg"
+      },
+      {
+        "name": "Llodha New Cuffe Parade Hostel",
+        "lat": 19.030,
+        "lon": 72.880,
+        "type": "hostel"
+      },
+      {
+        "name": "Stanza Living Wadala",
+        "lat": 19.022,
+        "lon": 72.870,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Mukesh Patel School of Technology Management and Engineering",
+    "location": {
+      "lat": 19.1100909,
+      "lon": 72.837774
+    },
+    "nearby_hostels": [
+      {
+        "name": "Aurus Life",
+        "lat": 19.112,
+        "lon": 72.835,
+        "type": "pg"
+      },
+      {
+        "name": "Your-Space Vile Parle",
+        "lat": 19.108,
+        "lon": 72.839,
+        "type": "hostel"
+      },
+      {
+        "name": "The Hive Hostels",
+        "lat": 19.115,
+        "lon": 72.830,
+        "type": "hostel"
+      },
+      {
+        "name": "Ivy League House",
+        "lat": 19.105,
+        "lon": 72.840,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Thakur College of Engineering and Technology",
+    "location": {
+      "lat": 19.2060,
+      "lon": 72.8740
+    },
+    "nearby_hostels": [
+      {
+        "name": "Thakur Aspire Hostel",
+        "lat": 19.2065,
+        "lon": 72.8745,
+        "type": "hostel"
+      },
+      {
+        "name": "Guru Krupa Student Hostel",
+        "lat": 19.208,
+        "lon": 72.876,
+        "type": "hostel"
+      },
+      {
+        "name": "Suraj Paying Guest",
+        "lat": 19.205,
+        "lon": 72.872,
+        "type": "pg"
+      },
+      {
+        "name": "Kohinoor Dormitory",
+        "lat": 19.210,
+        "lon": 72.870,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "K.J. Somaiya College of Engineering",
+    "location": {
+      "lat": 19.0730,
+      "lon": 72.8990
+    },
+    "nearby_hostels": [
+      {
+        "name": "Sandipani Hostel",
+        "lat": 19.0735,
+        "lon": 72.8995,
+        "type": "hostel"
+      },
+      {
+        "name": "Maitreyi Hostel",
+        "lat": 19.0725,
+        "lon": 72.8985,
+        "type": "hostel"
+      },
+      {
+        "name": "Polytechnic Hostel",
+        "lat": 19.0740,
+        "lon": 72.9000,
+        "type": "hostel"
+      },
+      {
+        "name": "Ashtavakra Hostel",
+        "lat": 19.060,
+        "lon": 72.880,
+        "type": "hostel"
+      },
+      {
+        "name": "OXOTEL PG",
+        "lat": 19.075,
+        "lon": 72.905,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Veermata Jijabai Technological Institute",
+    "location": {
+      "lat": 19.0220,
+      "lon": 72.8560
+    },
+    "nearby_hostels": [
+      {
+        "name": "VJTI Girls Hostel",
+        "lat": 19.0225,
+        "lon": 72.8565,
+        "type": "hostel"
+      },
+      {
+        "name": "Anushka P G",
+        "lat": 19.025,
+        "lon": 72.850,
+        "type": "pg"
+      },
+      {
+        "name": "Krishna Kunj Apartment",
+        "lat": 19.020,
+        "lon": 72.860,
+        "type": "hostel"
+      },
+      {
+        "name": "Boy And Girl Student Hostel",
+        "lat": 19.028,
+        "lon": 72.855,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "D.J. Sanghvi College of Engineering",
+    "location": {
+      "lat": 19.1070,
+      "lon": 72.8370
+    },
+    "nearby_hostels": [
+      {
+        "name": "Tribe Vile Parle",
+        "lat": 19.105,
+        "lon": 72.835,
+        "type": "hostel"
+      },
+      {
+        "name": "WISH Student Accommodation",
+        "lat": 19.100,
+        "lon": 72.840,
+        "type": "hostel"
+      },
+      {
+        "name": "SAFE Student Housing",
+        "lat": 19.110,
+        "lon": 72.830,
+        "type": "hostel"
+      },
+      {
+        "name": "Student Housing (Ganga Niwas)",
+        "lat": 19.108,
+        "lon": 72.838,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Vivekanand Education Society Institute of Technology",
+    "location": {
+      "lat": 19.0460,
+      "lon": 72.8890
+    },
+    "nearby_hostels": [
+      {
+        "name": "VES Hostel (Hashu Advani Complex)",
+        "lat": 19.0465,
+        "lon": 72.8895,
+        "type": "hostel"
+      },
+      {
+        "name": "Vesit Hostel (Private)",
+        "lat": 19.048,
+        "lon": 72.890,
+        "type": "hostel"
+      },
+      {
+        "name": "Nidhaan Nest",
+        "lat": 19.050,
+        "lon": 72.892,
+        "type": "hostel"
+      },
+      {
+        "name": "Stanza Living Chembur",
+        "lat": 19.045,
+        "lon": 72.885,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Shah and Anchor Kutchhi Engineering College",
+    "location": {
+      "lat": 19.0490,
+      "lon": 72.9120
+    },
+    "nearby_hostels": [
+      {
+        "name": "Nidhaan Nest Girls Co-Living",
+        "lat": 19.050,
+        "lon": 72.913,
+        "type": "hostel"
+      },
+      {
+        "name": "Abhinash Student Hostel",
+        "lat": 19.048,
+        "lon": 72.910,
+        "type": "hostel"
+      },
+      {
+        "name": "Amit PG",
+        "lat": 19.052,
+        "lon": 72.915,
+        "type": "pg"
+      },
+      {
+        "name": "Stanza Living Chembur",
+        "lat": 19.045,
+        "lon": 72.905,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Thadomal Shahani Engineering College",
+    "location": {
+      "lat": 19.0640,
+      "lon": 72.8360
+    },
+    "nearby_hostels": [
+      {
+        "name": "Bkc Corporate Hostel",
+        "lat": 19.065,
+        "lon": 72.840,
+        "type": "hostel"
+      },
+      {
+        "name": "Elora Dorms",
+        "lat": 19.060,
+        "lon": 72.835,
+        "type": "hostel"
+      },
+      {
+        "name": "Manuel Gonsalves Women's Hostel",
+        "lat": 19.056,
+        "lon": 72.829,
+        "type": "hostel"
+      },
+      {
+        "name": "Youth's Den Hostel",
+        "lat": 19.062,
+        "lon": 72.830,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Pillai College of Engineering",
+    "location": {
+      "lat": 18.9900,
+      "lon": 73.1200
+    },
+    "nearby_hostels": [
+      {
+        "name": "Pillai Girls Hostel",
+        "lat": 18.992,
+        "lon": 73.122,
+        "type": "hostel"
+      },
+      {
+        "name": "Pillai Boys Hostel",
+        "lat": 18.988,
+        "lon": 73.118,
+        "type": "hostel"
+      },
+      {
+        "name": "Vatsalya PG",
+        "lat": 18.995,
+        "lon": 73.125,
+        "type": "pg"
+      },
+      {
+        "name": "Arvind PG",
+        "lat": 18.985,
+        "lon": 73.115,
+        "type": "pg"
+      }
+    ]
+  },
+  {
+    "college": "Rizvi College of Engineering",
+    "location": {
+      "lat": 19.0600,
+      "lon": 72.8200
+    },
+    "nearby_hostels": [
+      {
+        "name": "Rizvi Boys Hostel",
+        "lat": 19.0605,
+        "lon": 72.8205,
+        "type": "hostel"
+      },
+      {
+        "name": "Rizvi Girls Hostel",
+        "lat": 19.0602,
+        "lon": 72.8202,
+        "type": "hostel"
+      },
+      {
+        "name": "Red Chillihouse Hostel",
+        "lat": 19.065,
+        "lon": 72.825,
+        "type": "hostel"
+      },
+      {
+        "name": "Manuel Gonsalves Women's Hostel",
+        "lat": 19.056,
+        "lon": 72.829,
+        "type": "hostel"
+      }
+    ]
+  },
+  {
+    "college": "Indian Institute of Technology Bombay",
+    "location": {
+      "lat": 19.1326186,
+      "lon": 72.9149702
+    },
+    "nearby_hostels": [
+      {
+        "name": "Hostel No. 5",
+        "lat": 19.1350214,
+        "lon": 72.9096978,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No. 2",
+        "lat": 19.1364536,
+        "lon": 72.9125695,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No. 3",
+        "lat": 19.1362317,
+        "lon": 72.9114868,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No. 1",
+        "lat": 19.1362571,
+        "lon": 72.9139938,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No. 10",
+        "lat": 19.1290631,
+        "lon": 72.9157813,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No. 11",
+        "lat": 19.1329296,
+        "lon": 72.9118107,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel 16 C Wing",
+        "lat": 19.137742,
+        "lon": 72.9131065,
+        "type": "hostel"
+      },
+      {
+        "name": "Powai Dormitory, Gold Finance, Manappuram",
+        "lat": 19.1258078,
+        "lon": 72.9194489,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel No 10",
+        "lat": 19.1288936,
+        "lon": 72.9157995,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 11",
+        "lat": 19.1330021,
+        "lon": 72.9118556,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 3",
+        "lat": 19.1366565,
+        "lon": 72.911518,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 2",
+        "lat": 19.1369855,
+        "lon": 72.9126289,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 1",
+        "lat": 19.1366696,
+        "lon": 72.9139367,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 9 A",
+        "lat": 19.1356566,
+        "lon": 72.908043,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 9 B",
+        "lat": 19.1356084,
+        "lon": 72.9082355,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 9 C",
+        "lat": 19.1354886,
+        "lon": 72.9086618,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 5 A",
+        "lat": 19.1347935,
+        "lon": 72.9095968,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 5 B",
+        "lat": 19.1350022,
+        "lon": 72.909668,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 5 C",
+        "lat": 19.1352064,
+        "lon": 72.90974,
+        "type": "accommodation"
+      },
+      {
+        "name": "CETTM Hostel (MTNL Guesthouse)",
+        "lat": 19.1176986,
+        "lon": 72.9147825,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel 15A",
+        "lat": 19.1376037,
+        "lon": 72.9138665,
+        "type": "accommodation"
+      },
+      {
+        "name": "H-15 Wing B",
+        "lat": 19.138034,
+        "lon": 72.913945,
+        "type": "hostel"
+      },
+      {
+        "name": "Hostel 15 C",
+        "lat": 19.1379376,
+        "lon": 72.9145406,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 16 B Wing",
+        "lat": 19.1379998,
+        "lon": 72.9126957,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 16 C",
+        "lat": 19.1382331,
+        "lon": 72.9131477,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 16 A",
+        "lat": 19.1377251,
+        "lon": 72.9131239,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 12",
+        "lat": 19.1355428,
+        "lon": 72.9046052,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 14 C",
+        "lat": 19.1350348,
+        "lon": 72.9061023,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 14 B",
+        "lat": 19.1346894,
+        "lon": 72.9060609,
+        "type": "accommodation"
+      },
+      {
+        "name": "Hostel 14 A",
+        "lat": 19.1343909,
+        "lon": 72.9058761,
+        "type": "accommodation"
+      }
+    ]
+  }
+]

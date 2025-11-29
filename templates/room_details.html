@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ room.title }} - Roomies</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <!-- Leaflet CSS and JS for OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            color: #222222;
+            background: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e5e7eb;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 24px;
+            color: #ff385c;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #111827;
+        }
+
+        /* Room Details Container */
+        .room-container {
+            max-width: 1120px;
+            margin: 100px auto 40px;
+            padding: 0 24px;
+        }
+
+        .room-header {
+            margin-bottom: 24px;
+        }
+
+        .room-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 8px;
+        }
+
+        .room-meta {
+            display: flex;
+            gap: 16px;
+            color: #717171;
+            font-size: 14px;
+            align-items: center;
+        }
+
+        .room-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Image Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .gallery-item {
+            background-color: #f0f0f0;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-item:hover {
+            opacity: 0.9;
+        }
+
+        .gallery-main {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+            height: 100%;
+        }
+
+        /* Content Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+        }
+
+        .room-info h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .host-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #dddddd;
+            margin-bottom: 24px;
+        }
+
+        .host-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .host-details p {
+            color: #717171;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .amenities-section {
+            padding-bottom: 24px;
+            border-bottom: 1px solid #dddddd;
+            margin-bottom: 24px;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #222222;
+        }
+
+        /* Booking Card */
+        .booking-card {
+            position: sticky;
+            top: 100px;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            background: white;
+        }
+
+        .price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+        }
+
+        .price-amount {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #717171;
+            font-weight: 400;
+        }
+
+        .booking-btn {
+            width: 100%;
+            background: #ff385c;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 16px;
+        }
+
+        .booking-btn:hover {
+            background: #e31c5f;
+        }
+
+        .booking-info {
+            text-align: center;
+            color: #717171;
+            font-size: 14px;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid #dddddd;
+        }
+
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 24px;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: 250px;
+            }
+            
+            .gallery-item:not(.gallery-main) {
+                display: none;
+            }
+        }
+  </style>
+ </head>
+ <body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span style="font-size: 24px;">🏠</span> Roomies
+            </a>
+            <div class="nav-links">
+                <a href="/explore">Explore</a>
+                <a href="/login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="room-container">
+        <!-- Header -->
+        <div class="room-header">
+            <h1 class="room-title">{{ room.title }}</h1>
+            <div class="room-meta">
+                <span>📍 {{ room.location }}</span>
+                <span>🎓 Near {{ room.college_nearby }}</span>
+                <span>🏠 {{ room.property_type|title }}</span>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery-grid">
+            {% set images = room.images.split(',') if room.images else [] %}
+            {% set main_image = images[0] if images else 'https://placehold.co/800x600?text=No+Image' %}
+            
+            <div class="gallery-item gallery-main" style="background-image: url('{{ main_image }}')"></div>
+            
+            {% for img in images[1:3] %}
+                <div class="gallery-item" style="background-image: url('{{ img }}')"></div>
+            {% endfor %}
+            
+            {% if images|length < 2 %}
+                <div class="gallery-item" style="background-image: url('https://placehold.co/400x300?text=Roomies')"></div>
+                <div class="gallery-item" style="background-image: url('https://placehold.co/400x300?text=Roomies')"></div>
+            {% endif %}
+        </div>
+
+        <div class="content-grid">
+            <!-- Left Column: Details -->
+            <div class="room-info">
+                <div class="host-info">
+                    <div class="host-details">
+                        <h3>Hosted by {{ room.owner.name }}</h3>
+                        <p>{% if room.verified %}Verified Listing ✅{% else %}Unverified Listing ⚠️{% endif %}</p>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #222; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                        {{ room.owner.name[0] }}
+                    </div>
+                </div>
+
+                <div class="amenities-section">
+                    <h2>What this place offers</h2>
+                    <div class="amenities-grid">
+                        {% if room.amenities %}
+                            {% for amenity in room.amenities.split(',') %}
+                                <div class="amenity-item">✓ {{ amenity.strip() }}</div>
+                            {% endfor %}
+                        {% else %}
+                            <p>No specific amenities listed.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="description-section">
+                    <h2>About this place</h2>
+                    <p>
+                        Located near {{ room.college_nearby }}, this {{ room.property_type }} accommodation offers a comfortable stay for students.
+                        With a total capacity of {{ room.capacity_total }} students, currently {{ room.capacity_occupied }} spots are occupied.
+                        {{ room.available_slots }} spots available!
+                    </p>
+                </div>
+
+                <!-- Map -->
+                <div class="map-section">
+                    <h2>Where you'll be</h2>
+                    <div id="map"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Booking Card -->
+            <div class="booking-sidebar">
+                <div class="booking-card">
+                    <div class="price-header">
+                        <div>
+                            <span class="price-amount">₹{{ room.price }}</span>
+                            <span class="price-period">/ month</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 16px; border: 1px solid #ddd; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">AVAILABILITY</div>
+                        <div>{{ room.available_slots }} slots left</div>
+                    </div>
+
+                    <button class="booking-btn" id="reserveBtn" onclick="initiateBooking()">Reserve</button>
+                    
+                    <p class="booking-info">You won't be charged yet</p>
+                    
+                    <div style="margin-top: 16px; display: flex; justify-content: space-between; color: #717171;">
+                        <span>Security Deposit</span>
+                        <span>₹{{ room.price * 2 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Map
+        {% if room.latitude and room.longitude %}
+            var map = L.map('map').setView([{{ room.latitude }}, {{ room.longitude }}], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            L.marker([{{ room.latitude }}, {{ room.longitude }}]).addTo(map)
+                .bindPopup("<b>{{ room.title }}</b><br>{{ room.location }}")
+                .openPopup();
+        {% else %}
+            document.getElementById('map').innerHTML = '<div style="height:100%; display:flex; align-items:center; justify-content:center; background:#f0f0f0; color:#666;">Map location not available</div>';
+        {% endif %}
+    </script>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:white; padding:24px; border-radius:12px; width:90%; max-width:400px; text-align:center; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+            <h2 style="margin-top:0; color:#222;">Confirm Booking</h2>
+            <p style="color:#666;">Pay ₹999 to reserve this room.</p>
+            
+            <div style="background:#f9f9f9; padding:16px; border-radius:8px; margin:20px 0; text-align:left; font-size:14px;">
+                <div style="margin-bottom:8px;"><strong>Room:</strong> {{ room.title }}</div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <span>Booking Amount:</span>
+                    <span>₹999.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span>Platform Fee (2%):</span>
+                    <span>₹<span id="modalFee">20.00</span></span>
+                </div>
+                <div style="border-top:1px solid #ddd; margin-top:8px; padding-top:8px; font-weight:bold; display:flex; justify-content:space-between; font-size:16px;">
+                    <span>Total Payable:</span>
+                    <span>₹<span id="modalTotal">1019.00</span></span>
+                </div>
+            </div>
+
+            <div id="paymentStatus" style="display:none; margin-bottom:16px; padding:10px; border-radius:6px;"></div>
+
+            <button id="confirmPaymentBtn" onclick="processPayment()" style="width:100%; background:#ff385c; color:white; border:none; padding:14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:16px;">Pay Now (Mock)</button>
+            <button onclick="closeModal()" style="width:100%; background:transparent; color:#666; border:none; padding:12px; margin-top:8px; cursor:pointer;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let currentBookingId = null;
+
+        function initiateBooking() {
+            const btn = document.getElementById('reserveBtn');
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+
+            fetch('/api/bookings/create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    room_id: {{ room.id }}
+                })
+            })
+            .then(response => {
+                if (response.status === 401 || response.status === 403) {
+                    window.location.href = "/login";
+                    throw new Error("Please login to book.");
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                    btn.disabled = false;
+                    btn.innerText = "Reserve";
+                } else {
+                    // Success
+                    currentBookingId = data.booking.id;
+                    document.getElementById('modalFee').innerText = data.booking.platform_fee.toFixed(2);
+                    document.getElementById('modalTotal').innerText = (data.booking.amount + data.booking.platform_fee).toFixed(2);
+                    
+                    document.getElementById('paymentModal').style.display = 'flex';
+                    btn.disabled = false;
+                    btn.innerText = "Reserve";
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                if (error.message !== "Please login to book.") {
+                    alert('Something went wrong. Please try again.');
+                }
+                btn.disabled = false;
+                btn.innerText = "Reserve";
+            });
+        }
+
+        function processPayment() {
+            if (!currentBookingId) return;
+
+            const payBtn = document.getElementById('confirmPaymentBtn');
+            const statusDiv = document.getElementById('paymentStatus');
+            
+            payBtn.disabled = true;
+            payBtn.innerText = "Processing Payment...";
+            
+            // Simulate Razorpay delay
+            setTimeout(() => {
+                // Call confirm API
+                fetch(`/api/bookings/${currentBookingId}/confirm`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        razorpay_payment_id: "pay_mock_" + Date.now()
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        statusDiv.style.display = 'block';
+                        statusDiv.style.background = '#d4edda';
+                        statusDiv.style.color = '#155724';
+                        statusDiv.innerText = "Payment Successful! Redirecting...";
+                        
+                        setTimeout(() => {
+                            window.location.href = "/api/bookings/my"; // Or dashboard
+                        }, 2000);
+                    } else {
+                        statusDiv.style.display = 'block';
+                        statusDiv.style.background = '#f8d7da';
+                        statusDiv.style.color = '#721c24';
+                        statusDiv.innerText = data.error || "Payment failed.";
+                        payBtn.disabled = false;
+                        payBtn.innerText = "Pay Now (Mock)";
+                    }
+                })
+                .catch(err => {
+                    alert("Network error");
+                    payBtn.disabled = false;
+                    payBtn.innerText = "Pay Now (Mock)";
+                });
+            }, 1500);
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+    </script>
+ </body>
+</html>
